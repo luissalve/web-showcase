@@ -1,0 +1,22 @@
+{
+  "slug": "crema-lab",
+  "name": "Crema Lab",
+  "tagline": "Five pours on a turning tray, and every drink owns a colour.",
+  "industry": "Hospitality · Specialty coffee",
+  "summary": "A neighbourhood coffee bar and small roastery whose hero is a lazy-susan tray seen from above: each 72-degree turn changes the colour of the whole page. Every cup, bean and spoon is drawn in code, and the page includes a draggable roast curve and a live subscription configurator.",
+  "order": 1,
+  "style": ["Flat pastel fields", "Top-down flat lay", "Chunky display type"],
+  "palette": ["#BCD88C", "#EE9460", "#9DC4E6", "#B8A5DE", "#F6EEDF", "#2A1A10"],
+  "fonts": ["Bowlby One", "Instrument Sans", "Sorts Mill Goudy"],
+  "stack": ["React", "TypeScript", "Tailwind CSS", "React Bits", "SVG", "GSAP"],
+  "reactBits": ["CircularText", "ClickSpark", "Counter", "Magnet", "ScrollVelocity", "SplitText", "Stack", "StaggeredMenu"],
+  "highlights": [
+    "Click a side cup or press the arrow keys to turn the tray; the page colour follows the drink",
+    "Drag the scrubber on the roast curve and watch the bean go from green to brown",
+    "Build a bean subscription and watch a drawn pouch and the price change with roast, grind, size and cadence",
+    "The opening-hours status is computed from your local clock"
+  ],
+  "credits": {
+    "template": { "name": "Crema Lab Coffee Tray", "by": "MotionSites", "url": "https://motionsites.co/?prompt=crema-lab" }
+  }
+}

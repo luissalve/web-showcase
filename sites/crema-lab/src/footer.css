@@ -1,0 +1,177 @@
+/* Footer: calm espresso ground, the wordmark cropped by the bottom edge. */
+
+.foot {
+  --focus-ring: var(--color-cream);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 8vw, 120px) clamp(20px, 4vw, 64px) 0;
+  background: var(--color-espresso);
+  color: var(--color-cream);
+}
+
+.foot-top {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr 1.2fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.foot-lede {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.9rem);
+  line-height: 1.12;
+}
+
+.foot-links ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foot-links a {
+  display: inline-block;
+  padding: 10px 0;
+  color: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 2px no-repeat;
+  transition: background-size 0.3s var(--ease-out-expo);
+}
+
+.foot-links a:hover,
+.foot-links a:focus-visible {
+  background-size: 100% 2px;
+}
+
+.foot-form label {
+  display: block;
+  max-width: 36ch;
+  margin-bottom: 14px;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.foot-field {
+  display: flex;
+  gap: 8px;
+}
+
+.foot-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1.5px solid color-mix(in srgb, var(--color-cream) 55%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-cream);
+  font: inherit;
+}
+
+.foot-field input::placeholder {
+  color: color-mix(in srgb, var(--color-cream) 62%, transparent);
+}
+
+.foot-field input[aria-invalid='true'] {
+  border-color: #ffb59a;
+}
+
+.foot-field button {
+  min-height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-cream);
+  color: var(--color-espresso);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out;
+}
+
+.foot-field button:hover {
+  background: #fff;
+}
+
+.foot-note {
+  min-height: 1.3em;
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.foot-note[data-error='true'] {
+  color: #ffb59a;
+}
+
+.foot-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: clamp(40px, 6vw, 80px);
+  padding: 16px 0 clamp(12px, 2vw, 24px);
+  border-top: 1px solid color-mix(in srgb, var(--color-cream) 26%, transparent);
+  font-size: 0.88rem;
+}
+
+.foot-legal p {
+  margin: 0;
+}
+
+.foot-credit {
+  font-size: 12px;
+  color: color-mix(in srgb, var(--color-cream) 78%, transparent);
+}
+
+.foot-credit a {
+  display: inline-block;
+  margin: -14px -6px;
+  padding: 14px 6px;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.foot-credit a:hover,
+.foot-credit a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.foot-last {
+  max-width: 38ch;
+  margin: 26px 0 0;
+  padding-top: 16px;
+  border-top: 1px dashed color-mix(in srgb, var(--color-cream) 40%, transparent);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.foot-mark {
+  margin-top: 0;
+  line-height: 0;
+}
+
+.foot-wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.foot-wordmark text {
+  font-family: var(--font-display);
+}
+
+@media (max-width: 900px) {
+  .foot-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .foot-links ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
