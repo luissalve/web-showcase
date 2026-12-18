@@ -1,0 +1,440 @@
+@import 'tailwindcss' source('..');
+
+@theme {
+  --font-serif: 'Noto Serif Display Variable', 'Times New Roman', serif;
+  --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+  --serif-width: 68%;
+
+  --color-night: #05080f;
+  --color-lifted: #0a101c;
+  --color-raised: #101827;
+  --color-ink: #eaf0fa;
+  --color-muted: rgb(234 240 250 / 0.68);
+  --color-faint: rgb(234 240 250 / 0.5);
+  --color-line: rgb(234 240 250 / 0.14);
+  --color-line-strong: rgb(234 240 250 / 0.26);
+  --color-teal: #3cc8b4;
+  --color-amber: #ffb547;
+  --color-flare: #ff6a3d;
+  --color-accent: #ffc982;
+  --color-ice: #96d6e6;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* The hero shares the section grid: its edges sit where .shell content sits, even on wide screens. */
+@utility gutter-x {
+  padding-inline: max(56px, calc((100% - 1328px) / 2));
+}
+@utility gutter-left {
+  left: max(56px, calc((100% - 1328px) / 2));
+}
+@utility gutter-right {
+  right: max(56px, calc((100% - 1328px) / 2));
+}
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+  body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgb(255 181 71 / 0.35);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  /* The display serif is set narrow everywhere it appears: headlines, and the large numerals that sit beside them. */
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-stretch: var(--serif-width);
+  }
+  p {
+    margin: 0;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  dialog {
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hairline {
+    border: 1px solid var(--color-line);
+  }
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1440px;
+    padding-inline: 56px;
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 0 22px;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s var(--ease-out-quart),
+      border-color 0.25s var(--ease-out-quart),
+      transform 0.25s var(--ease-out-quart);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-amber {
+    background: var(--color-amber);
+    color: #1a1204;
+  }
+  .btn-amber:hover {
+    background: #ffc46b;
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    border-color: rgb(234 240 250 / 0.55);
+    background: rgb(234 240 250 / 0.05);
+  }
+  .btn-light {
+    background: #f4f7fc;
+    color: #0a101c;
+  }
+  .btn-light:hover {
+    background: #ffffff;
+  }
+  .glass {
+    background: rgb(7 12 22 / 0.62);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid var(--color-line);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+  }
+  .badge[data-status='LOW'],
+  .tone[data-status='LOW'] {
+    color: var(--color-teal);
+  }
+  .badge[data-status='WATCH'],
+  .tone[data-status='WATCH'] {
+    color: var(--color-amber);
+  }
+  .badge[data-status='ACT'],
+  .tone[data-status='ACT'] {
+    color: var(--color-flare);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The graticule under the hero field: 1.2px dots every 40px at 7% alpha. */
+.graticule {
+  background-image: radial-gradient(circle, rgb(234 240 250 / 0.07) 0.7px, transparent 1.3px);
+  background-size: 40px 40px;
+  background-position: 20px 20px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.5);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes blink-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sweep-x {
+  from {
+    transform: translateX(-30%);
+  }
+  to {
+    transform: translateX(130%);
+  }
+}
+@keyframes ripple {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes swath {
+  from {
+    transform: translateX(-84px);
+  }
+  to {
+    transform: translateX(240px);
+  }
+}
+@keyframes echo {
+  0% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0.12;
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.enter {
+  opacity: 0;
+  animation: rise 0.7s var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+.marker-ring {
+  animation: pulse-ring 2.5s var(--ease-out-quart) infinite;
+  animation-delay: calc(var(--d, 0) * 1s);
+  transform-origin: center;
+}
+
+.feed-dot {
+  animation: blink-dot 6.25s ease-in-out infinite;
+  animation-delay: calc(var(--d, 0) * 1s);
+}
+
+/* Native range input restyled for the calm motion language. */
+.range {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 44px;
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--color-accent) 0 var(--fill, 50%),
+    var(--color-line-strong) var(--fill, 50%) 100%
+  );
+}
+.range::-moz-range-track {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-line-strong);
+}
+.range::-moz-range-progress {
+  height: 2px;
+  background: var(--color-accent);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -9px;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-night);
+  background: var(--color-ink);
+  transition: transform 0.2s var(--ease-out-quart);
+}
+.range::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--color-night);
+  background: var(--color-ink);
+}
+.range:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+dialog.sheet {
+  margin: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  background: var(--color-night);
+  padding: 0;
+  overflow-y: auto;
+}
+dialog.sheet[open] {
+  animation: rise 0.2s var(--ease-out-quart);
+}
+dialog.sheet::backdrop {
+  background: var(--color-night);
+}
+
+dialog.sheet[open] .sheet-link {
+  animation: rise 0.4s var(--ease-out-quart) both;
+  animation-delay: calc(60ms + var(--i, 0) * 50ms);
+}
+
+dialog.concept {
+  margin: auto;
+  max-width: min(480px, calc(100vw - 32px));
+  border: 1px solid var(--color-line-strong);
+  border-radius: 16px;
+  background: var(--color-lifted);
+  padding: 0;
+}
+dialog.concept::backdrop {
+  background: rgb(3 5 10 / 0.72);
+  backdrop-filter: blur(4px);
+}
+dialog.concept[open] {
+  animation: rise 0.35s var(--ease-out-expo);
+}
+
+details.faq > summary {
+  list-style: none;
+}
+details.faq > summary::-webkit-details-marker {
+  display: none;
+}
+details.faq .plus {
+  transition: transform 0.35s var(--ease-out-expo);
+}
+details.faq[open] .plus {
+  transform: rotate(45deg);
+}
+
+@media (max-width: 900px) {
+  .shell {
+    padding-inline: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .enter {
+    opacity: 1;
+    animation: none;
+  }
+  .marker-ring,
+  .feed-dot {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Syntax colours for the code samples. Status colours are not used here: they only ever mean LOW, WATCH or ACT. */
+.tk-keyword,
+.tk-flag {
+  color: #96d6e6;
+}
+.tk-string {
+  color: #ffc982;
+}
+.tk-number {
+  color: #f3dfc4;
+}
+.tk-key,
+.tk-fn {
+  color: #c4d4ff;
+}
+.tk-comment {
+  color: rgb(234 240 250 / 0.5);
+  font-style: italic;
+}
+.tk-punct {
+  color: rgb(234 240 250 / 0.62);
+}
+.tk-ident {
+  color: #eaf0fa;
+}

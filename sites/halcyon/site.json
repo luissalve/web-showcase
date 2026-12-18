@@ -1,0 +1,27 @@
+{
+  "slug": "halcyon",
+  "name": "Halcyon",
+  "tagline": "See the storm before it lands.",
+  "industry": "Climate tech · Weather-risk API",
+  "summary": "A weather-risk API for operations teams, built around one idea: a single periodic field computed in the browser drives the isobar map, the site markers, the forecast, the probe, the alert rule and the live feed. Every number on the page is read from that same field.",
+  "order": 2,
+  "style": ["Dark editorial", "Operational", "Data-driven"],
+  "palette": ["#05080f", "#eaf0fa", "#3cc8b4", "#ffb547", "#ff6a3d", "#ffc982"],
+  "fonts": ["Noto Serif Display", "Inter Tight", "JetBrains Mono"],
+  "stack": ["React", "TypeScript", "Tailwind CSS", "React Bits", "Canvas", "SVG"],
+  "reactBits": ["AnimatedList", "CountUp", "DecryptedText", "FadeContent", "ShinyText", "SpotlightCard"],
+  "highlights": [
+    "Hover, drag or use the arrow keys on the map in \"Ask any point\" and pin readings that keep updating",
+    "Send the simulated API request and watch the reply decrypt, with values read from the live field",
+    "Drag the alert-rule threshold and see how many of the next 48 hours would trigger a webhook",
+    "Watch the status feed fill as the four sites cross LOW, WATCH and ACT",
+    "Slide the site count in pricing and flip between monthly and annual to see the estimate recompute"
+  ],
+  "credits": {
+    "template": {
+      "name": "Halcyon Weather Risk",
+      "by": "MotionSites",
+      "url": "https://motionsites.co/?prompt=halcyon-isobar-hero"
+    }
+  }
+}

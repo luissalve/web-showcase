@@ -1,0 +1,263 @@
+/* Find the bar (sky) and Regulars say (apricot). */
+
+.find {
+  --focus-ring: #13294a;
+  padding: clamp(72px, 9vw, 140px) clamp(20px, 4vw, 64px);
+  background: #9dc4e6;
+  color: #13294a;
+}
+
+.find-title,
+.regulars-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 10.5vw, 8.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.find-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+  margin-top: clamp(32px, 4vw, 64px);
+}
+
+.find-map-card {
+  overflow: hidden;
+  border: 2px solid #13294a;
+  border-radius: 24px;
+  line-height: 0;
+}
+
+.find-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.find-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: find-pulse 2.4s ease-out infinite;
+  animation-play-state: paused;
+}
+
+.find-map[data-live='true'] .find-pulse {
+  animation-play-state: running;
+}
+
+@keyframes find-pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .find-pulse {
+    animation: none;
+    opacity: 0.2;
+  }
+}
+
+.find-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 10px 20px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.find-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #8a2a0c;
+}
+
+.find-status[data-open='true'] .find-dot {
+  background: #1d6a2e;
+}
+
+.find-address {
+  margin: 0 0 28px;
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.find-address small {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.find-hours {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.05rem;
+}
+
+.find-hours th,
+.find-hours td {
+  padding: 12px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  text-align: left;
+}
+
+.find-hours th {
+  font-weight: 600;
+}
+
+.find-hours td {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.find-hours tr:last-child th,
+.find-hours tr:last-child td {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.find-hours tr[data-today='true'] {
+  font-weight: 800;
+}
+
+.find-hours tr[data-today='true'] th::after {
+  content: ' (today)';
+  font-weight: 500;
+}
+
+/* ───────── Regulars ───────── */
+
+.regulars {
+  --focus-ring: #4a2412;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(72px, 9vw, 140px) clamp(20px, 4vw, 64px);
+  background: #f2c79c;
+  color: #4a2412;
+}
+
+.regulars-intro {
+  max-width: 40ch;
+  margin: 22px 0 0;
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  line-height: 1.55;
+}
+
+.regulars-count {
+  margin: 18px 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.regulars-stack {
+  width: min(100%, 440px);
+  aspect-ratio: 1 / 0.82;
+  justify-self: center;
+}
+
+.quote-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: clamp(22px, 3vw, 36px);
+  background: var(--card-bg);
+  color: var(--card-ink);
+}
+
+.quote-card blockquote {
+  margin: 0;
+  font-family: var(--font-quote);
+  font-size: clamp(1.5rem, 3.1vw, 2.35rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.005em;
+}
+
+.quote-card figcaption {
+  display: grid;
+  gap: 2px;
+  font-size: 0.95rem;
+}
+
+.quote-card figcaption strong {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.regulars-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.regulars-nav .regulars-count {
+  margin: 0 0 0 10px;
+}
+
+.regulars-step {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
+}
+
+.regulars-step:hover {
+  background: #4a2412;
+  color: #f2c79c;
+}
+
+.regulars-step svg {
+  width: 22px;
+  height: 22px;
+}
+
+.regulars-flat {
+  display: block;
+  width: min(100%, 360px);
+  margin-top: clamp(20px, 3vw, 44px);
+}
+
+@media (max-width: 900px) {
+  .find-grid,
+  .regulars {
+    grid-template-columns: 1fr;
+  }
+
+  .regulars-stack {
+    aspect-ratio: 1 / 0.72;
+  }
+}
